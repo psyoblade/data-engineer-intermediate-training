@@ -32,6 +32,13 @@
 * [아파치 하이브](https://github.com/psyoblade/data-engineer-intermediate-training/tree/master/day4/README.md) : 아파치 하이브 서비스의 이해 및 데이터베이스, 테이블 생성 등의 DDL 부터 데이터의 변환 조회를 위한 DML에 까지 실습합니다
 * [지표 생성 프로젝트](https://github.com/psyoblade/data-engineer-intermediate-training/tree/master/day5/README.md) : 데이터 수집, 변환 그리고 적재에 까지 학습했던 도구를 활용하여 가상의 서비스에 대한 지표를 생성하는 프로젝트를 실습합니다
 
+### 유지보수와 로드맵
+
+* 실습 자료는 강의 때마다 버전과 환경이 달라져 깨질 수 있습니다. 실행으로 확인하는 범위를 넓혀 가고 있습니다
+* 지금: day1 의 `docker-compose.yml` 을 GitHub Actions 로 검사합니다
+* 다음: day2~day5 를 README 실습 순서대로 검사, 이미지·라이브러리 버전 고정과 갱신, 노트북 실행 검사
+* AI 코딩 에이전트로 작업할 때의 규칙은 [AGENTS.md](AGENTS.md) 에 있습니다. 문제를 발견하시면 이슈로 알려 주세요
+
 ### 맺음말
 
 * 이번 과정을 통해서 데이터 엔지니어링 도구들에 대해 조금 더 빨리 적응할 수 있으셨으면 좋겠고, 과제를 수행하는 데에 조금이나마 도움이 되었으면 합니다
