@@ -1760,20 +1760,20 @@ explain select rank, metascore, title from imdb_parquet_bucketed where year = '2
 > 종료시에 기존 하둡 컨테이너에 복사된 파일은 그대로 유지되어야 합니다 (`imdb.tsv` 파일 재활용)
 ```shell
 # bash
-docker-compose down
+docker compose down
 ```
 
 #### 4-1-2. `yml` 파일을 명시하여 컨테이너를 기동합니다
 > 모든 컨테이너가 정상적으로 기동될 때까지 대기(`--wait`)합니다
 ```shell
 # bash
-docker-compose -f trino-enabled.yml up -d --wait
+docker compose -f trino-enabled.yml up -d --wait
 ```
 
 #### 4-1-3. 정상적으로 기동되었는지 확인합니다
 ```shell
 # bash
-docker-compose -f trino-enabled.yml ps
+docker compose -f trino-enabled.yml ps
 ```
 
 
@@ -1850,7 +1850,7 @@ SELECT h.title, h.genre, p.korean
 
 ```shell
 # bash
-docker-compose -f trino-enabled.yml down -v
+docker compose -f trino-enabled.yml down -v
 ```
 
 * 컨테이너가 정상종료되지 않는 경우는 아래와 같이 강제로 종료할 수 있습니다
