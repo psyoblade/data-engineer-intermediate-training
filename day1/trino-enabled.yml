@@ -31,7 +31,7 @@ services:
   trino-coordinator:
     container_name: trino-coordinator
     hostname: trino-coordinator
-    image: trinodb/trino:latest
+    image: trinodb/trino:484
     restart: unless-stopped
     depends_on:
       - mysql
