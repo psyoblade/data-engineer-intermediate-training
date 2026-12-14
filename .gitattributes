@@ -1,0 +1,2 @@
+# CI 가 리눅스에서 실행하는 스크립트
+ci/*.sh text eol=lf

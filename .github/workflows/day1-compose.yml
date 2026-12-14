@@ -1,0 +1,27 @@
+name: day1 compose
+
+on:
+  pull_request:
+    paths: ['day1/**', 'ci/**', '.github/workflows/day1-compose.yml']
+  push:
+    branches: [master]
+    paths: ['day1/**', 'ci/**', '.github/workflows/day1-compose.yml']
+  schedule:
+    - cron: '0 0 * * 1'  # 매주 월요일 09:00 KST. 태그가 움직이는 이미지의 변화를 잡는다.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        compose: [docker-compose.yml]
+    steps:
+      - uses: actions/checkout@v5
+      - run: docker compose version
+      - run: bash ci/check-day1-compose.sh "${{ matrix.compose }}"
