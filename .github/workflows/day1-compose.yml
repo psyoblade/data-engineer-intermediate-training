@@ -20,8 +20,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        compose: [docker-compose.yml, trino-enabled.yml, ubuntu/docker-compose.yml]
+        compose: [docker-compose.yml]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - run: docker compose version
       - run: bash ci/check-day1-compose.sh "${{ matrix.compose }}"

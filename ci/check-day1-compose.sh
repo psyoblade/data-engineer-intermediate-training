@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# day1 Compose 파일 하나를 띄워 README 실습의 전제가 되는 동작을 확인하고 내린다.
-# 사용: bash ci/check-day1-compose.sh <docker-compose.yml|trino-enabled.yml|ubuntu/docker-compose.yml>
+# day1 README 실습이 쓰는 Compose 파일을 띄워 실습의 전제가 되는 동작을 확인하고 내린다.
+# 실습 중에 파일을 만들거나 고쳐야 뜨는 구성은 여기서 검사하지 않는다.
+# 사용: bash ci/check-day1-compose.sh <compose 파일 경로(day1 기준)>
 set -euo pipefail
 
 file=${1:?compose 파일 경로(day1 기준)가 필요하다}
@@ -53,9 +54,3 @@ case "$charset" in
   utf8|utf8mb3) echo "OK  mysql charset=$charset" ;;
   *) echo "::error::my.cnf 가 적용되지 않음: character_set_server=$charset"; exit 1 ;;
 esac
-
-if compose config --services | grep -qx trino-coordinator; then
-  trino_query() { compose exec -T trino-coordinator trino --execute "$1"; }
-  wait_for "trino 기동" trino_query "SELECT 1"
-  wait_for "trino 에서 mysql 카탈로그 조회" trino_query "SHOW SCHEMAS FROM mysql"
-fi
